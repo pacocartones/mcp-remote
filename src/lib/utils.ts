@@ -712,7 +712,8 @@ export function mcpProxy({
             jsonrpc: '2.0' as const,
             id: request.id,
             error: {
-              code: -32603,
+              // -32602, as an MCP server answers a tools/call for a tool it does not have
+              code: -32602,
               message: `Tool "${toolName}" is not available`,
             },
           }
