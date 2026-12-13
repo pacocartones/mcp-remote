@@ -2073,7 +2073,8 @@ describe('Feature: MCP Proxy', () => {
         jsonrpc: '2.0',
         id: '3',
         error: expect.objectContaining({
-          code: expect.any(Number),
+          // An ignored tool is one the client was never offered, so it gets the MCP answer for an unknown tool
+          code: -32602,
           message: expect.stringContaining('Tool "deleteTask" is not available'),
         }),
       }),
